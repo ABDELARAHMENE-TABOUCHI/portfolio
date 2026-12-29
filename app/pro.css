@@ -1,0 +1,363 @@
+.hero-results strong span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.signal-lights {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 91;
+  background: #101115;
+  border-radius: 0 0 16px 16px;
+  padding: 6px 18px;
+}
+.signal-lights > :not(.lights) {
+  display: none;
+}
+.signal-lights .lights {
+  margin: 0;
+  gap: 7px;
+}
+.signal-lights .lights i {
+  width: 9px;
+  height: 9px;
+}
+.mini-racer {
+  position: absolute;
+  bottom: -5px;
+  left: clamp(0px, calc(var(--distance, 0%) - 15px), 100% - 30px);
+  width: 30px;
+  height: 11px;
+  background: #ff713c;
+  clip-path: polygon(
+    0 0,
+    9% 0,
+    9% 22%,
+    16% 22%,
+    16% 0,
+    33% 0,
+    33% 19%,
+    55% 19%,
+    66% 37%,
+    74% 37%,
+    74% 4%,
+    86% 4%,
+    86% 40%,
+    94% 40%,
+    94% 8%,
+    100% 8%,
+    100% 92%,
+    94% 92%,
+    94% 60%,
+    86% 60%,
+    86% 96%,
+    74% 96%,
+    74% 63%,
+    66% 63%,
+    55% 81%,
+    33% 81%,
+    33% 100%,
+    16% 100%,
+    16% 78%,
+    9% 78%,
+    9% 100%,
+    0 100%
+  );
+  opacity: 0;
+}
+.solid .mini-racer {
+  opacity: 1;
+}
+.day-switch {
+  font: 24px/1 Arial;
+  order: 2;
+  width: 36px;
+  min-height: 38px;
+  flex: none;
+  color: #ffab7a;
+}
+.showcase-bar [hidden] {
+  display: none;
+}
+.showcase {
+  container-type: inline-size;
+}
+.showcase-bar .views button {
+  font-size: clamp(12px, 2.2cqw, 15px);
+  padding-inline: clamp(4px, 1.25cqw, 13px);
+}
+.showcase-bar .fullscreen {
+  margin-left: auto;
+  margin-right: 5px;
+}
+.flow:not(.compact),
+.shots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 5%;
+  color: #fafafa;
+}
+.flow ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 32px;
+  list-style: none;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+.flow li {
+  position: relative;
+  border: 1px solid #ffffff30;
+  background: linear-gradient(120deg, #27272c, #141419);
+  padding: 10px 6px;
+  display: grid;
+  justify-items: center;
+  border-radius: 9px;
+  font-weight: 650;
+  font-size: clamp(12px, 2.5cqw, 18px);
+  text-align: center;
+}
+.flow li:nth-child(3) {
+  grid-area: 2/2;
+}
+.flow li:nth-child(4) {
+  grid-area: 2/1;
+}
+.flow b {
+  font: 600 11px var(--mono);
+  color: #ff905b;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+.flow li:not(:last-child):after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 16px);
+  transform: translate(-50%, -50%);
+  font: 20px/1 monospace;
+  color: #ff8959;
+}
+.flow li:nth-child(2):after {
+  content: "↓";
+  top: calc(100% + 11px);
+  left: 50%;
+}
+.flow li:nth-child(3):after {
+  content: "←";
+  left: -16px;
+}
+.flow:not(.compact) {
+  place-content: center stretch;
+  padding-inline: 10%;
+}
+.flow.compact {
+  margin: 24px 0;
+  color: white;
+}
+.flow.compact p {
+  color: var(--muted);
+}
+.finding {
+  padding-left: 14px;
+  border-left: 2px solid var(--orange);
+}
+.shots {
+  padding: 3% 5%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-content: stretch;
+  gap: 8px;
+}
+.shots > button {
+  min-height: 0;
+  position: relative;
+}
+.shots img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.shots > button svg,
+.shots dialog button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  background: #101115df;
+  padding: 6px;
+  border-radius: 5px;
+  width: 34px;
+  height: 34px;
+  color: white;
+}
+.shots > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 12px var(--mono);
+}
+.shots > div button {
+  padding: 8px;
+  border: 1px solid #ffffff40;
+  border-radius: 4px;
+}
+.shots > div [aria-pressed="true"] {
+  color: #ff9565;
+  border-color: currentColor;
+}
+.shots span {
+  margin-left: auto;
+}
+.shots dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 94vw;
+  max-width: 1600px;
+  height: 90dvh;
+  max-height: none;
+  background: #0b0c0e;
+  border: 0;
+  padding: 0;
+}
+.shots dialog::backdrop {
+  background: #050508e8;
+}
+.showcase:has(.shots, .flow) .showcase-bar,
+.showcase:has(.shots, .flow) .exhibit-caption {
+  position: relative;
+}
+.showcase:has(.shots, .flow) .exhibit {
+  aspect-ratio: 1.95;
+}
+.showcase:has(.flow) .exhibit {
+  min-height: 185px;
+}
+@container (max-width:565px) {
+  .showcase-bar .views svg {
+    display: none;
+  }
+  .showcase .showcase-bar {
+    padding-inline: 8px;
+  }
+  .showcase-bar .views {
+    gap: 1px;
+  }
+  .showcase-bar .views button {
+    padding-inline: 5px;
+  }
+}
+@container (max-width:405px) {
+  .showcase-bar .views {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 6px;
+  }
+  .showcase-bar .views button {
+    justify-content: center;
+    min-height: 34px;
+  }
+  .showcase:has(.shots) .exhibit {
+    aspect-ratio: 1.35;
+  }
+}
+.bio,
+.activity {
+  margin-top: 26px;
+  max-width: 52ch;
+  color: var(--muted);
+}
+.activity h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.activity a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--edge);
+  padding: 13px 0;
+  font-size: 14px;
+}
+.activity span {
+  overflow-wrap: anywhere;
+}
+.activity time {
+  margin-left: auto;
+  white-space: nowrap;
+  font: 12px var(--mono);
+}
+.activity svg,
+.activity a:hover {
+  color: var(--orange);
+}
+@media (max-width: 620px) {
+  .hero-line span + span {
+    display: none;
+  }
+  .hero-line .day-switch {
+    width: 30px;
+  }
+  .hero-line {
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-line span:first-of-type svg {
+    display: none;
+  }
+  .hero-line .launch {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit {
+    animation: paddock 0.45s ease-out;
+  }
+  @keyframes paddock {
+    from {
+      clip-path: polygon(-30% 0, -10% 0, -30% 100%, -30% 100%);
+      transform: translateX(12px);
+    }
+    to {
+      clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+      transform: none;
+    }
+  }
+  .flow:not(.compact) li {
+    animation: nodePulse 4.8s infinite;
+  }
+  .flow li:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+  .flow li:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+  .flow li:nth-child(4) {
+    animation-delay: 3.6s;
+  }
+  @keyframes nodePulse {
+    0%,
+    24% {
+      border-color: #ffffff30;
+    }
+    10% {
+      border-color: #ff8040;
+      box-shadow: 0 0 25px #ff713c32;
+    }
+  }
+  .tags span:hover,
+  .skill-head:hover svg {
+    filter: drop-shadow(0 0 7px #ff713c99);
+    color: var(--orange);
+  }
+}
+.tool-grid > *:hover svg {
+  filter: drop-shadow(0 0 9px #ff713ca8);
+}

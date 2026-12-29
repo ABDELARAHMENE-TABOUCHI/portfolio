@@ -1,2 +1,6 @@
-import {fileURLToPath} from 'node:url';
-export default {outputFileTracingRoot:fileURLToPath(new URL('.',import.meta.url))};
+import { fileURLToPath } from "node:url";
+export default {
+  outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),
+  devIndicators: false,
+  poweredByHeader: false,
+};
